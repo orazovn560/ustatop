@@ -48,13 +48,13 @@ button{width:100%;padding:14px;background:#f5a623;border:0;border-radius:9px;fon
 <input id="telefon" type="tel" placeholder="Telefon raqamingiz">
   <div>
   <label>Parol</label>
-  <input
-    type="password"
-    name="password"
-    placeholder="Parolingizni kiriting"
-    required
-    minlength="8"
-  >
+<input
+  id="parol"
+  type="password"
+  placeholder="Parolingizni kiriting"
+  required
+  minlength="8"
+>
 </div>
 <select id="hudud">
 <option value="">Viloyatni tanlang</option>
@@ -172,7 +172,7 @@ korsat();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = "https://aivrtdthbelellbfscjx.supabase.co/rest/v1/" ;
+const SUPABASE_URL = "https://aivrtdthbelellbfscjx.supabase.co" ;
 const SUPABASE_KEY = "sb_publishable_ekZXUop_Y9DpgmQ0SXqMcA_PJbX9_EW";
 
 const supabaseClient = window.supabase.createClient(
