@@ -1,89 +1,165 @@
+
 <!DOCTYPE html>
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UstaTop — Ustalar xizmati</title>
+<title>UstaTop — O‘zbekiston ustalari</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f6fb;
-  color: #172033;
-}
-header {
-  background: #123c80;
-  color: white;
-  padding: 25px 18px;
-  text-align: center;
-}
-header h1 {
-  margin: 0;
-  font-size: 32px;
-}
-main {
-  padding: 20px;
-  text-align: center;
-}
-input {
-  width: 90%;
-  padding: 14px;
-  border: 1px solid #ccd3df;
-  border-radius: 10px;
-  margin: 15px 0;
-}
-.card {
-  background: white;
-  padding: 18px;
-  margin: 12px 0;
-  border-radius: 12px;
-  text-align: left;
-}
-button {
-  background: #f5a623;
-  border: 0;
-  padding: 12px 20px;
-  border-radius: 9px;
-  font-weight: bold;
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f4f7fb;color:#172554}
+header{background:#123c78;color:white;padding:22px;text-align:center}
+header h1{font-size:34px;margin:0}
+nav{background:#0d2d59;padding:13px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+.hero{padding:35px 18px;text-align:center;background:#e0edff}
+.hero h2{font-size:28px}
+.container{max-width:650px;margin:20px auto;padding:12px}
+.card{background:white;padding:22px;margin:15px 0;border-radius:15px;box-shadow:0 3px 14px #0001}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd5e2;border-radius:9px;font-size:16px}
+button{width:100%;padding:14px;background:#f5a623;border:0;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer}
+.usta{background:#edf4ff;padding:14px;border-radius:10px;margin:12px 0}
+.small{color:#64748b;font-size:13px}
 </style>
 </head>
 <body>
+
 <header>
-<h1>UstaTop</h1>
-<p>O‘zbekiston bo‘yicha ishonchli ustalar</p>
+<h1>🔧 UstaTop</h1>
+<p>O‘zbekiston bo‘ylab ishonchli ustalarni toping!</p>
 </header>
-<main>
-<h2>Kerakli ustani toping</h2>
-<input placeholder="Masalan: santexnik, elektrik...">
-<div class="card">🔧 Santexnik</div>
-<div class="card">⚡ Elektrik</div>
-<div class="card">🏠 Qurilish ustasi</div>
-<div class="card">🎨 Bo‘yoqchi</div>
-<a href="usta.html">
-<button type="button">
-Usta bo‘lib ro‘yxatdan o‘tish
-</button>
-</a>
-</main>
-<section id="usta-royxat">
-  <h2>UstaTop — Usta bo‘lib ro‘yxatdan o‘tish</h2>
-  <input type="text" placeholder="Ismingiz">
-  <input type="tel" placeholder="Telefon raqamingiz">
-  <input type="text" placeholder="Qaysi xizmatni ko‘rsatasiz?">
-  <button>Ro‘yxatdan o‘tish</button>
-</section><script>
-document.querySelector("#usta-royxat button").onclick = function() {
-  const ism = document.querySelector('#usta-royxat input[placeholder="Ismingiz"]').value;
-  const telefon = document.querySelector('#usta-royxat input[placeholder="Telefon raqamingiz"]').value;
-  const xizmat = document.querySelector('#usta-royxat input[placeholder="Qaysi xizmatni ko‘rsatasiz?"]').value;
 
-  if (!ism || !telefon || !xizmat) {
-    alert("Barcha joylarni to‘ldiring!");
-    return;
-  }
+<nav>
+<a href="#ustalar">Ustalar</a>
+<a href="#royxat">Usta bo‘lish</a>
+<a href="#buyurtma">Buyurtma</a>
+</nav>
 
-  alert("Rahmat, " + ism + "! Ma’lumotlaringiz qabul qilindi.");
-};
+<div class="hero">
+<h2>Yaxshi usta qidiryapsizmi?</h2>
+<p>Kerakli xizmatni toping va usta bilan bog‘laning.</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="royxat">
+<h2>🧰 Usta bo‘lib ro‘yxatdan o‘tish</h2>
+<input id="ism" placeholder="Ism va familiyangiz">
+<input id="telefon" type="tel" placeholder="Telefon raqamingiz">
+<select id="hudud">
+<option value="">Viloyatni tanlang</option>
+<option>Toshkent shahri</option>
+<option>Toshkent viloyati</option>
+<option>Samarqand</option>
+<option>Buxoro</option>
+<option>Andijon</option>
+<option>Farg‘ona</option>
+<option>Namangan</option>
+<option>Qashqadaryo</option>
+<option>Surxondaryo</option>
+<option>Xorazm</option>
+<option>Navoiy</option>
+<option>Jizzax</option>
+<option>Sirdaryo</option>
+<option>Qoraqalpog‘iston</option>
+</select>
+<select id="xizmat">
+<option value="">Xizmat turini tanlang</option>
+<option>Santexnik</option>
+<option>Elektrik</option>
+<option>Quruvchi</option>
+<option>Usta-mebelchi</option>
+<option>Konditsioner ustasi</option>
+<option>Payvandchi</option>
+<option>Bo‘yoqchi</option>
+<option>Boshqa xizmat</option>
+</select>
+<button onclick="ustaQosh()">Ro‘yxatdan o‘tish</button>
+<p id="xabar"></p>
+</div>
+
+<div class="card" id="ustalar">
+<h2>🔍 Ustalarni qidirish</h2>
+<input id="qidiruv" placeholder="Ism, xizmat yoki hudud..." oninput="korsat()">
+<div id="royxatUstalar"></div>
+</div>
+
+<div class="card" id="buyurtma">
+<h2>📋 Buyurtma berish</h2>
+<input id="mijoz" placeholder="Ismingiz">
+<input id="mijozTelefon" type="tel" placeholder="Telefon raqamingiz">
+<textarea id="talab" placeholder="Qanday xizmat kerak?"></textarea>
+<button onclick="buyurtmaYubor()">Buyurtma yuborish</button>
+<p id="buyurtmaXabar"></p>
+</div>
+
+<p class="small">UstaTop © 2026. Barcha huquqlar himoyalangan.</p>
+</div>
+
+<script>
+let ustalar=JSON.parse(localStorage.getItem("ustatop")||"[]");
+
+function xavfsiz(s){
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function ustaQosh(){
+let ism=document.getElementById("ism").value.trim();
+let telefon=document.getElementById("telefon").value.trim();
+let hudud=document.getElementById("hudud").value;
+let xizmat=document.getElementById("xizmat").value;
+
+if(!ism||!telefon||!hudud||!xizmat){
+alert("Barcha joylarni to‘ldiring!");
+return;
+}
+
+ustalar.push({ism,telefon,hudud,xizmat});
+localStorage.setItem("ustatop",JSON.stringify(ustalar));
+
+document.getElementById("xabar").textContent="Muvaffaqiyatli ro‘yxatdan o‘tdingiz!";
+["ism","telefon","hudud","xizmat"].forEach(id=>{
+document.getElementById(id).value="";
+});
+korsat();
+}
+
+function korsat(){
+let q=document.getElementById("qidiruv").value.toLowerCase();
+let royxat=ustalar.filter(u=>
+(u.ism+" "+u.hudud+" "+u.xizmat).toLowerCase().includes(q)
+);
+document.getElementById("royxatUstalar").innerHTML=
+royxat.map(u=>`
+<div class="usta">
+<b>${xavfsiz(u.ism)}</b><br>
+${xavfsiz(u.xizmat)}<br>
+📍 ${xavfsiz(u.hudud)}<br>
+☎️ <a href="tel:${encodeURIComponent(u.telefon)}">${xavfsiz(u.telefon)}</a>
+</div>`).join("")||"Ustalar topilmadi.";
+}
+
+function buyurtmaYubor(){
+let ism=document.getElementById("mijoz").value.trim();
+let tel=document.getElementById("mijozTelefon").value.trim();
+let talab=document.getElementById("talab").value.trim();
+
+if(!ism||!tel||!talab){
+alert("Barcha joylarni to‘ldiring!");
+return;
+}
+
+document.getElementById("buyurtmaXabar").textContent=
+"Rahmat! Buyurtmangiz ushbu qurilmada qabul qilindi.";
+document.getElementById("mijoz").value="";
+document.getElementById("mijozTelefon").value="";
+document.getElementById("talab").value="";
+}
+
+korsat();
 </script>
+
+</body>
 </html>
