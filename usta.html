@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UstaTop — Usta ro‘yxatdan o‘tish</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5fb;
+  margin: 0;
+  padding: 20px;
+}
+.container {
+  max-width: 450px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+}
+h1 {
+  color: #123c80;
+  text-align: center;
+}
+input, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin: 9px 0 16px;
+  border: 1px solid #ccd3df;
+  border-radius: 9px;
+  font-size: 16px;
+}
+label {
+  font-weight: bold;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  background: #123c80;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>UstaTop</h1>
+<h2>Usta bo‘lib ro‘yxatdan o‘tish</h2>
+
+<form onsubmit="event.preventDefault(); alert('Arizangiz demo shaklida tayyorlandi!');">
+<label>Ismingiz</label>
+<input type="text" placeholder="Ismingizni kiriting" required>
+
+<label>Telefon raqamingiz</label>
+<input type="tel" placeholder="+998 90 123 45 67" required>
+
+<label>Viloyat</label>
+<select required>
+<option value="">Viloyatni tanlang</option>
+<option>Toshkent</option>
+<option>Samarqand</option>
+<option>Buxoro</option>
+<option>Andijon</option>
+<option>Farg‘ona</option>
+<option>Namangan</option>
+<option>Boshqa viloyat</option>
+</select>
+
+<label>Xizmat turi</label>
+<select required>
+<option value="">Xizmatni tanlang</option>
+<option>Santexnik</option>
+<option>Elektrik</option>
+<option>Qurilish ustasi</option>
+<option>Bo‘yoqchi</option>
+<option>Boshqa</option>
+</select>
+
+<button type="submit">Ro‘yxatdan o‘tish</button>
+</form>
+</div>
+</body>
+</html>
