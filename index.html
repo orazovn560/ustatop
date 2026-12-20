@@ -72,5 +72,18 @@ Usta bo‘lib ro‘yxatdan o‘tish
   <input type="tel" placeholder="Telefon raqamingiz">
   <input type="text" placeholder="Qaysi xizmatni ko‘rsatasiz?">
   <button>Ro‘yxatdan o‘tish</button>
-</section></body>
+</section><script>
+document.querySelector("#usta-royxat button").onclick = function() {
+  const ism = document.querySelector('#usta-royxat input[placeholder="Ismingiz"]').value;
+  const telefon = document.querySelector('#usta-royxat input[placeholder="Telefon raqamingiz"]').value;
+  const xizmat = document.querySelector('#usta-royxat input[placeholder="Qaysi xizmatni ko‘rsatasiz?"]').value;
+
+  if (!ism || !telefon || !xizmat) {
+    alert("Barcha joylarni to‘ldiring!");
+    return;
+  }
+
+  alert("Rahmat, " + ism + "! Ma’lumotlaringiz qabul qilindi.");
+};
+</script>
 </html>
